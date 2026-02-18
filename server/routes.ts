@@ -58,12 +58,12 @@ function generateBillPDF(bill: any, res: any) {
           headerRows: 1,
           widths: ['auto', '*', 'auto', 'auto', 'auto', 'auto'],
           body: [
-            [{ text: 'Sl.No', bold: true }, { text: 'Colour', bold: true }, { text: 'Illai', bold: true }, { text: 'Length(m)', bold: true }, { text: 'Qty', bold: true }, { text: 'Amount', bold: true }],
+            [{ text: 'Sl.No', bold: true }, { text: 'Colour', bold: true }, { text: 'Count', bold: true }, { text: 'Weight', bold: true }, { text: 'Qty', bold: true }, { text: 'Amount', bold: true }],
             ...bill.items.map((item: any) => [
               item.slNo,
               item.colour,
-              item.illai,
-              item.lengthM,
+              item.count,
+              item.weight,
               item.quantity,
               item.amount
             ]),
@@ -150,8 +150,8 @@ export async function registerRoutes(
     // Need to manually parse query params because some are numbers
     const query = {
       ...req.query,
-      lengthMin: req.query.lengthMin ? Number(req.query.lengthMin) : undefined,
-      lengthMax: req.query.lengthMax ? Number(req.query.lengthMax) : undefined,
+      weightMin: req.query.weightMin ? Number(req.query.weightMin) : undefined,
+      weightMax: req.query.weightMax ? Number(req.query.weightMax) : undefined,
     };
     
     const filters = api.sales.list.input?.parse(query);

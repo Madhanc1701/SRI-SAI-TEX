@@ -25,7 +25,6 @@ export default function BillDetails() {
 
   const handleDownloadPDF = () => {
     // Open PDF generation endpoint in new tab
-    // Ideally this would be a proper download link
     window.open(`/api/bills/${id}/pdf`, '_blank');
   };
 
@@ -117,8 +116,8 @@ export default function BillDetails() {
                 <tr>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">#</th>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">Description</th>
-                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Illai</th>
-                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Length(m)</th>
+                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
+                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Weight</th>
                   <th className="px-4 py-3 text-right font-medium text-muted-foreground">Qty</th>
                   <th className="px-4 py-3 text-right font-medium text-muted-foreground">Amount</th>
                 </tr>
@@ -128,8 +127,8 @@ export default function BillDetails() {
                   <tr key={index}>
                     <td className="px-4 py-3 text-muted-foreground">{index + 1}</td>
                     <td className="px-4 py-3 font-medium">{item.colour}</td>
-                    <td className="px-4 py-3 text-right text-muted-foreground">{item.illai}</td>
-                    <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.lengthM)}</td>
+                    <td className="px-4 py-3 text-right text-muted-foreground">{item.count}</td>
+                    <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.weight)}</td>
                     <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.quantity)}</td>
                     <td className="px-4 py-3 text-right font-mono font-medium">₹{parseFloat(item.amount).toLocaleString()}</td>
                   </tr>

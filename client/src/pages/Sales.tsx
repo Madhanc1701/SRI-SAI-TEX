@@ -21,9 +21,17 @@ export default function Sales() {
     companyName: "",
     from: "",
     to: "",
+    colour: "",
+    count: "",
+    weightMin: "",
+    weightMax: "",
   });
 
-  const { data: sales, isLoading } = useSales(filters);
+  const { data: sales, isLoading } = useSales({
+    ...filters,
+    weightMin: filters.weightMin ? parseFloat(filters.weightMin) : undefined,
+    weightMax: filters.weightMax ? parseFloat(filters.weightMax) : undefined,
+  });
 
   // Calculate stats
   const totalSales = sales?.reduce((sum, bill) => sum + parseFloat(bill.totalAmount), 0) || 0;
@@ -101,26 +109,26 @@ export default function Sales() {
               <table className="w-full text-sm">
                 <thead className="bg-muted/50 text-muted-foreground font-medium">
                   <tr>
-                    <th className="px-4 py-3 text-left">Date</th>
-                    <th className="px-4 py-3 text-left">Bill No</th>
-                    <th className="px-4 py-3 text-left">Company</th>
-                    <th className="px-4 py-3 text-right">Items</th>
-                    <th className="px-4 py-3 text-right">Amount</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">#</th>
+                    <th className="px-4 py-3 text-left font-medium text-muted-foreground">Description</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Weight</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Qty</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Amount</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border/50">
-                  {sales.map((sale) => (
-                    <tr key={sale.id} className="hover:bg-muted/30 transition-colors">
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-3 h-3 text-muted-foreground" />
-                          {format(new Date(sale.billDate), 'MMM dd, yyyy')}
-                        </div>
+                  {sales.flatMap(sale => sale.items.map((item, idx) => ({ ...item, billNo: sale.billNo, companyName: sale.companyName, billDate: sale.billDate }))).map((item, index) => (
+                    <tr key={index} className="hover:bg-muted/30 transition-colors">
+                      <td className="px-4 py-3 text-muted-foreground">{index + 1}</td>
+                      <td className="px-4 py-3 font-medium">
+                        {item.colour}
+                        <div className="text-[10px] text-muted-foreground uppercase font-mono">{item.billNo} • {item.companyName}</div>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs">{sale.billNo}</td>
-                      <td className="px-4 py-3 font-medium">{sale.companyName}</td>
-                      <td className="px-4 py-3 text-right text-muted-foreground">{sale.items?.length || 0}</td>
-                      <td className="px-4 py-3 text-right font-bold text-foreground">₹{parseFloat(sale.totalAmount).toLocaleString()}</td>
+                      <td className="px-4 py-3 text-right text-muted-foreground">{item.count}</td>
+                      <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.weight)}</td>
+                      <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.quantity)}</td>
+                      <td className="px-4 py-3 text-right font-bold text-foreground">₹{parseFloat(item.amount).toLocaleString()}</td>
                     </tr>
                   ))}
                 </tbody>

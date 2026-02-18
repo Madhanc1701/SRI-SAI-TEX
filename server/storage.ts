@@ -26,9 +26,9 @@ export interface IStorage {
     from?: string, 
     to?: string,
     colour?: string,
-    illai?: string,
-    lengthMin?: number,
-    lengthMax?: number
+    count?: string,
+    weightMin?: number,
+    weightMax?: number
   }): Promise<BillWithItems[]>;
 
   // Purchases
@@ -103,9 +103,9 @@ export class DatabaseStorage implements IStorage {
     from?: string, 
     to?: string,
     colour?: string,
-    illai?: string,
-    lengthMin?: number,
-    lengthMax?: number
+    count?: string,
+    weightMin?: number,
+    weightMax?: number
   }): Promise<BillWithItems[]> {
     // This is a bit complex with standard filters, simplified approach:
     // First get bills matching main criteria
@@ -116,12 +116,12 @@ export class DatabaseStorage implements IStorage {
     if (filters?.to) billConditions.push(lte(bills.billDate, filters.to));
 
     // If item filters exist, we need to join or filter IDs
-    if (filters?.colour || filters?.illai || filters?.lengthMin || filters?.lengthMax) {
+    if (filters?.colour || filters?.count || filters?.weightMin || filters?.weightMax) {
       const itemConditions = [];
       if (filters.colour) itemConditions.push(sql`${billItems.colour} ILIKE ${`%${filters.colour}%`}`);
-      if (filters.illai) itemConditions.push(eq(billItems.illai, filters.illai));
-      if (filters.lengthMin) itemConditions.push(gte(billItems.lengthM, filters.lengthMin.toString()));
-      if (filters.lengthMax) itemConditions.push(lte(billItems.lengthM, filters.lengthMax.toString()));
+      if (filters.count) itemConditions.push(eq(billItems.count, filters.count));
+      if (filters.weightMin) itemConditions.push(gte(billItems.weight, filters.weightMin.toString()));
+      if (filters.weightMax) itemConditions.push(lte(billItems.weight, filters.weightMax.toString()));
 
       const matchingItems = await db.select({ billId: billItems.billId })
         .from(billItems)

@@ -25,7 +25,7 @@ export default function StockTracking() {
       ) : (
         <div className="space-y-4">
           {purchases.map((purchase: any) => (
-            <Card key={purchase.id} className="border-border/60 hover:border-primary/50 transition-colors">
+            <Card key={purchase.id} className="border-border/60 hover:border-primary/50 transition-colors overflow-hidden">
               <CardHeader className="flex flex-row items-center justify-between pb-2 bg-muted/10">
                 <div className="flex items-center gap-4">
                   <div className="bg-primary/10 p-2 rounded-lg">
@@ -44,6 +44,32 @@ export default function StockTracking() {
                   <p className="font-bold text-lg">₹{parseFloat(purchase.totalAmount).toLocaleString()}</p>
                 </div>
               </CardHeader>
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-[11px]">
+                    <thead className="bg-muted/5 text-muted-foreground border-y border-border/50">
+                      <tr>
+                        <th className="px-3 py-1.5 text-left font-medium">Colour</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Count</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Weight</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Qty</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border/30">
+                      {purchase.items?.map((item: any, idx: number) => (
+                        <tr key={idx}>
+                          <td className="px-3 py-1.5 font-medium">{item.colour}</td>
+                          <td className="px-3 py-1.5 text-right">{item.count}</td>
+                          <td className="px-3 py-1.5 text-right">{parseFloat(item.weight)}</td>
+                          <td className="px-3 py-1.5 text-right">{parseFloat(item.quantity)}</td>
+                          <td className="px-3 py-1.5 text-right font-mono">₹{parseFloat(item.amount).toLocaleString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
             </Card>
           ))}
         </div>

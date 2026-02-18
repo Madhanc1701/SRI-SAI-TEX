@@ -26,8 +26,8 @@ const formSchema = z.object({
   items: z.array(z.object({
     slNo: z.number(),
     colour: z.string().min(1, "Required"),
-    illai: z.string().min(1, "Required"),
-    lengthM: z.coerce.number().min(0.01, "Required"),
+    count: z.string().min(1, "Required"),
+    weight: z.coerce.number().min(0.01, "Required"),
     quantity: z.coerce.number().min(0.01, "Required"),
     amount: z.coerce.number().min(0, "Required"),
   }))
@@ -47,7 +47,7 @@ export default function StockAdd() {
       supplierName: "",
       purchaseDate: new Date().toISOString().split('T')[0],
       items: [
-        { slNo: 1, colour: "", illai: "", lengthM: 0, quantity: 0, amount: 0 }
+        { slNo: 1, colour: "", count: "", weight: 0, quantity: 0, amount: 0 }
       ]
     }
   });
@@ -69,7 +69,7 @@ export default function StockAdd() {
       totalAmount: String(totalAmount),
       items: validItems.map(item => ({
         ...item,
-        lengthM: String(item.lengthM),
+        weight: String(item.weight),
         quantity: String(item.quantity),
         amount: String(item.amount)
       }))
@@ -89,8 +89,8 @@ export default function StockAdd() {
       append({ 
         slNo: fields.length + 1, 
         colour, 
-        illai: "", 
-        lengthM: 0, 
+        count: "", 
+        weight: 0, 
         quantity: 0, 
         amount: 0 
       });
@@ -153,12 +153,12 @@ export default function StockAdd() {
                         <Input {...form.register(`items.${index}.colour`)} placeholder="Name" />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">Illai</Label>
-                        <Input {...form.register(`items.${index}.illai`)} />
+                        <Label className="text-xs text-muted-foreground">Count</Label>
+                        <Input {...form.register(`items.${index}.count`)} />
                       </div>
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">Len(m)</Label>
-                        <Input type="number" step="0.01" {...form.register(`items.${index}.lengthM`)} />
+                        <Label className="text-xs text-muted-foreground">Weight</Label>
+                        <Input type="number" step="0.01" {...form.register(`items.${index}.weight`)} />
                       </div>
                       <div className="space-y-1">
                         <Label className="text-xs text-muted-foreground">Qty</Label>
@@ -184,7 +184,7 @@ export default function StockAdd() {
                   variant="ghost" 
                   size="sm" 
                   className="w-full text-muted-foreground border-dashed border border-border"
-                  onClick={() => append({ slNo: fields.length + 1, colour: "", illai: "", lengthM: 0, quantity: 0, amount: 0 })}
+                  onClick={() => append({ slNo: fields.length + 1, colour: "", count: "", weight: 0, quantity: 0, amount: 0 })}
                 >
                   <Plus className="w-4 h-4 mr-2" /> Add Item
                 </Button>

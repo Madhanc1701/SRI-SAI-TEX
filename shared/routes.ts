@@ -97,9 +97,9 @@ export const api = {
         from: z.string().optional(),
         to: z.string().optional(),
         colour: z.string().optional(),
-        illai: z.string().optional(),
-        lengthMin: z.coerce.number().optional(),
-        lengthMax: z.coerce.number().optional(),
+        count: z.string().optional(),
+        weightMin: z.coerce.number().optional(),
+        weightMax: z.coerce.number().optional(),
       }).optional(),
       responses: {
         200: z.array(z.custom<typeof bills.$inferSelect & { items: typeof billItems.$inferSelect[] }>(),),

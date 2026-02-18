@@ -29,8 +29,8 @@ const formSchema = z.object({
   items: z.array(z.object({
     slNo: z.number(),
     colour: z.string().min(1, "Required"),
-    illai: z.string().min(1, "Required"),
-    lengthM: z.coerce.number().min(0.01, "Required"),
+    count: z.string().min(1, "Required"),
+    weight: z.coerce.number().min(0.01, "Required"),
     quantity: z.coerce.number().min(0.01, "Required"),
     amount: z.coerce.number().min(0, "Required"),
   }))
@@ -49,7 +49,7 @@ export default function NewBill() {
       companyName: "",
       billDate: new Date().toISOString().split('T')[0],
       items: [
-        { slNo: 1, colour: "", illai: "", lengthM: 0, quantity: 0, amount: 0 }
+        { slNo: 1, colour: "", count: "", weight: 0, quantity: 0, amount: 0 }
       ]
     }
   });
@@ -65,12 +65,12 @@ export default function NewBill() {
   // Auto-add row when last row is filled
   useEffect(() => {
     const lastItem = watchItems[watchItems.length - 1];
-    if (lastItem && lastItem.colour && lastItem.illai && lastItem.lengthM > 0 && lastItem.quantity > 0 && lastItem.amount > 0) {
+    if (lastItem && lastItem.colour && lastItem.count && lastItem.weight > 0 && lastItem.quantity > 0 && lastItem.amount > 0) {
       append({ 
         slNo: watchItems.length + 1, 
         colour: "", 
-        illai: "", 
-        lengthM: 0, 
+        count: "", 
+        weight: 0, 
         quantity: 0, 
         amount: 0 
       });
@@ -92,7 +92,7 @@ export default function NewBill() {
       totalAmount: String(totalAmount),
       items: validItems.map(item => ({
         ...item,
-        lengthM: String(item.lengthM),
+        weight: String(item.weight),
         quantity: String(item.quantity),
         amount: String(item.amount)
       }))
@@ -154,8 +154,8 @@ export default function NewBill() {
                 <tr>
                   <th className="px-4 py-3 text-left w-12">#</th>
                   <th className="px-4 py-3 text-left min-w-[120px]">Colour</th>
-                  <th className="px-4 py-3 text-left w-24">Illai</th>
-                  <th className="px-4 py-3 text-right w-24">Length(m)</th>
+                  <th className="px-4 py-3 text-left w-24">Count</th>
+                  <th className="px-4 py-3 text-right w-24">Weight</th>
                   <th className="px-4 py-3 text-right w-24">Qty</th>
                   <th className="px-4 py-3 text-right w-32">Amount</th>
                   <th className="px-4 py-3 w-12"></th>
@@ -174,7 +174,7 @@ export default function NewBill() {
                     </td>
                     <td className="px-4 py-2">
                       <Input 
-                        {...form.register(`items.${index}.illai`)} 
+                        {...form.register(`items.${index}.count`)} 
                         className="h-8 border-transparent bg-transparent hover:bg-background focus:bg-background focus:border-input transition-all px-2 -mx-2" 
                         placeholder="Count"
                       />
@@ -183,7 +183,7 @@ export default function NewBill() {
                       <Input 
                         type="number" 
                         step="0.01"
-                        {...form.register(`items.${index}.lengthM`)} 
+                        {...form.register(`items.${index}.weight`)} 
                         className="h-8 text-right border-transparent bg-transparent hover:bg-background focus:bg-background focus:border-input transition-all px-2 -mx-2" 
                       />
                     </td>
@@ -226,7 +226,7 @@ export default function NewBill() {
                type="button" 
                variant="outline" 
                size="sm" 
-               onClick={() => append({ slNo: fields.length + 1, colour: "", illai: "", lengthM: 0, quantity: 0, amount: 0 })}
+               onClick={() => append({ slNo: fields.length + 1, colour: "", count: "", weight: 0, quantity: 0, amount: 0 })}
                className="text-muted-foreground"
              >
                <Plus className="w-4 h-4 mr-2" /> Add Row Manually
