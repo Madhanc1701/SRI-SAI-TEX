@@ -50,9 +50,8 @@ export default function StockTracking() {
                     <thead className="bg-muted/5 text-muted-foreground border-y border-border/50">
                       <tr>
                         <th className="px-3 py-1.5 text-left font-medium">Colour</th>
-                        <th className="px-3 py-1.5 text-right font-medium">Count</th>
                         <th className="px-3 py-1.5 text-right font-medium">Weight</th>
-                        <th className="px-3 py-1.5 text-right font-medium">Qty</th>
+                        <th className="px-3 py-1.5 text-right font-medium">Count</th>
                         <th className="px-3 py-1.5 text-right font-medium">Amount</th>
                       </tr>
                     </thead>
@@ -60,9 +59,8 @@ export default function StockTracking() {
                       {purchase.items?.map((item: any, idx: number) => (
                         <tr key={idx}>
                           <td className="px-3 py-1.5 font-medium">{item.colour}</td>
-                          <td className="px-3 py-1.5 text-right">{item.count}</td>
                           <td className="px-3 py-1.5 text-right">{parseFloat(item.weight)}</td>
-                          <td className="px-3 py-1.5 text-right">{parseFloat(item.quantity)}</td>
+                          <td className="px-3 py-1.5 text-right">{parseFloat(item.count)}</td>
                           <td className="px-3 py-1.5 text-right font-mono">₹{parseFloat(item.amount).toLocaleString()}</td>
                         </tr>
                       ))}

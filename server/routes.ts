@@ -56,18 +56,17 @@ function generateBillPDF(bill: any, res: any) {
       {
         table: {
           headerRows: 1,
-          widths: ['auto', '*', 'auto', 'auto', 'auto', 'auto'],
+          widths: ['auto', '*', 'auto', 'auto', 'auto'],
           body: [
-            [{ text: 'Sl.No', bold: true }, { text: 'Colour', bold: true }, { text: 'Count', bold: true }, { text: 'Weight', bold: true }, { text: 'Qty', bold: true }, { text: 'Amount', bold: true }],
+            [{ text: 'Sl.No', bold: true }, { text: 'Colour', bold: true }, { text: 'Weight', bold: true }, { text: 'Count', bold: true }, { text: 'Amount', bold: true }],
             ...bill.items.map((item: any) => [
               item.slNo,
               item.colour,
-              item.count,
               item.weight,
-              item.quantity,
+              item.count,
               item.amount
             ]),
-            [{ text: 'Total', colSpan: 5, bold: true, alignment: 'right' }, {}, {}, {}, {}, { text: bill.totalAmount, bold: true }]
+            [{ text: 'Total', colSpan: 4, bold: true, alignment: 'right' }, {}, {}, {}, { text: bill.totalAmount, bold: true }]
           ]
         }
       },

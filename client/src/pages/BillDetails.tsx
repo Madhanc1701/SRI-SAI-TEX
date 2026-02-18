@@ -116,9 +116,8 @@ export default function BillDetails() {
                 <tr>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">#</th>
                   <th className="px-4 py-3 text-left font-medium text-muted-foreground">Description</th>
-                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
                   <th className="px-4 py-3 text-right font-medium text-muted-foreground">Weight</th>
-                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Qty</th>
+                  <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
                   <th className="px-4 py-3 text-right font-medium text-muted-foreground">Amount</th>
                 </tr>
               </thead>
@@ -127,16 +126,15 @@ export default function BillDetails() {
                   <tr key={index}>
                     <td className="px-4 py-3 text-muted-foreground">{index + 1}</td>
                     <td className="px-4 py-3 font-medium">{item.colour}</td>
-                    <td className="px-4 py-3 text-right text-muted-foreground">{item.count}</td>
                     <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.weight)}</td>
-                    <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.quantity)}</td>
+                    <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.count)}</td>
                     <td className="px-4 py-3 text-right font-mono font-medium">₹{parseFloat(item.amount).toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot className="bg-muted/10">
                 <tr>
-                  <td colSpan={5} className="px-4 py-4 text-right font-bold text-muted-foreground">Total</td>
+                  <td colSpan={4} className="px-4 py-4 text-right font-bold text-muted-foreground">Total</td>
                   <td className="px-4 py-4 text-right font-bold font-mono text-lg text-primary">₹{parseFloat(bill.totalAmount).toLocaleString()}</td>
                 </tr>
               </tfoot>

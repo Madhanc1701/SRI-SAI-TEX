@@ -22,7 +22,6 @@ export default function Sales() {
     from: "",
     to: "",
     colour: "",
-    count: "",
     weightMin: "",
     weightMax: "",
   });
@@ -111,9 +110,8 @@ export default function Sales() {
                   <tr>
                     <th className="px-4 py-3 text-left font-medium text-muted-foreground">#</th>
                     <th className="px-4 py-3 text-left font-medium text-muted-foreground">Description</th>
-                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground">Weight</th>
-                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Qty</th>
+                    <th className="px-4 py-3 text-right font-medium text-muted-foreground">Count</th>
                     <th className="px-4 py-3 text-right font-medium text-muted-foreground">Amount</th>
                   </tr>
                 </thead>
@@ -125,9 +123,8 @@ export default function Sales() {
                         {item.colour}
                         <div className="text-[10px] text-muted-foreground uppercase font-mono">{item.billNo} • {item.companyName}</div>
                       </td>
-                      <td className="px-4 py-3 text-right text-muted-foreground">{item.count}</td>
                       <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.weight)}</td>
-                      <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.quantity)}</td>
+                      <td className="px-4 py-3 text-right text-muted-foreground">{parseFloat(item.count)}</td>
                       <td className="px-4 py-3 text-right font-bold text-foreground">₹{parseFloat(item.amount).toLocaleString()}</td>
                     </tr>
                   ))}

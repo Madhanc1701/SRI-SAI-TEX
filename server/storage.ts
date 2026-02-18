@@ -119,7 +119,6 @@ export class DatabaseStorage implements IStorage {
     if (filters?.colour || filters?.count || filters?.weightMin || filters?.weightMax) {
       const itemConditions = [];
       if (filters.colour) itemConditions.push(sql`${billItems.colour} ILIKE ${`%${filters.colour}%`}`);
-      if (filters.count) itemConditions.push(eq(billItems.count, filters.count));
       if (filters.weightMin) itemConditions.push(gte(billItems.weight, filters.weightMin.toString()));
       if (filters.weightMax) itemConditions.push(lte(billItems.weight, filters.weightMax.toString()));
 

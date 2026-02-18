@@ -26,9 +26,8 @@ export const billItems = pgTable("bill_items", {
   billId: integer("bill_id").notNull().references(() => bills.id),
   slNo: integer("sl_no").notNull(),
   colour: text("colour").notNull(),
-  count: text("count").notNull(),
   weight: numeric("weight").notNull(),
-  quantity: numeric("quantity").notNull(),
+  count: numeric("count").notNull(),
   amount: numeric("amount").notNull(),
 });
 
@@ -46,9 +45,8 @@ export const purchaseItems = pgTable("purchase_items", {
   purchaseId: integer("purchase_id").notNull().references(() => purchases.id),
   slNo: integer("sl_no").notNull(),
   colour: text("colour").notNull(),
-  count: text("count").notNull(),
   weight: numeric("weight").notNull(),
-  quantity: numeric("quantity").notNull(),
+  count: numeric("count").notNull(),
   amount: numeric("amount").notNull(),
 });
 
